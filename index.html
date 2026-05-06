@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brodaz 24HR Recovery — Zimbabwe</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#e02020;--black:#111111;--white:#ffffff;--gray:#f5f5f5;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:72px;background:rgba(10,10,10,0.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.06);}
+.nav-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(0.95rem,2vw,1.2rem);color:var(--white);letter-spacing:0.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px;text-decoration:none;}
+.nav-logo span{color:var(--red);}
+.nav-links{display:flex;gap:clamp(14px,2.2vw,32px);align-items:center;}
+.nav-links a{font-family:'Oswald',sans-serif;font-size:clamp(0.66rem,1.05vw,0.8rem);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.8);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--red);}
+.btn-nav{font-family:'Oswald',sans-serif;font-size:clamp(0.62rem,1vw,0.78rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:9px 20px;border:2px solid var(--white);border-radius:50px;color:var(--white);background:transparent;cursor:pointer;text-decoration:none;transition:background 0.2s,color 0.2s;}
+.btn-nav:hover{background:var(--white);color:var(--black);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:white;}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(10,10,10,0.99);padding:24px 5%;flex-direction:column;gap:20px;z-index:999;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Oswald',sans-serif;font-size:0.95rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.85);text-decoration:none;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;background:var(--black);overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('bg.webp');background-size:cover;background-position:center;opacity:0.35;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.88) 55%,rgba(224,32,32,0.15) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 5%;padding-top:90px;max-width:760px;}
+.hero-badge{display:inline-block;font-family:'Oswald',sans-serif;font-size:clamp(0.58rem,1.1vw,0.72rem);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(2.4rem,7vw,5.5rem);font-weight:700;line-height:0.95;text-transform:uppercase;color:var(--white);letter-spacing:-0.01em;margin-bottom:24px;}
+.hero h1 em{color:var(--red);font-style:normal;}
+.hero p{font-size:clamp(0.82rem,1.5vw,0.98rem);font-weight:400;line-height:1.75;color:rgba(255,255,255,0.7);max-width:480px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{font-family:'Oswald',sans-serif;font-size:clamp(0.68rem,1.1vw,0.82rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 28px;background:var(--red);color:var(--white);border:2px solid var(--red);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.2s,color 0.2s;}
+.btn-primary:hover{background:transparent;color:var(--red);}
+.btn-secondary{font-family:'Oswald',sans-serif;font-size:clamp(0.68rem,1.1vw,0.82rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 28px;background:transparent;color:var(--white);border:2px solid var(--white);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:background 0.2s,color 0.2s;}
+.btn-secondary:hover{background:var(--white);color:var(--black);}
+
+/* STATS */
+.stats-section{background:var(--red);padding:clamp(40px,6vw,70px) 5%;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.stat-box{text-align:center;padding:10px 0;}
+.stat-box-num{font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:700;color:var(--white);line-height:1;}
+.stat-box-label{font-family:'Oswald',sans-serif;font-size:clamp(0.58rem,0.95vw,0.7rem);font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.75);margin-top:6px;}
+
+/* SECTION LABEL */
+.section-label{font-family:'Oswald',sans-serif;font-size:clamp(0.58rem,0.95vw,0.68rem);font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-label::before{content:'';display:block;width:28px;height:2px;background:var(--red);}
+
+/* WHY */
+.why{background:var(--white);padding:clamp(60px,8vw,110px) 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.why-img-wrap{position:relative;}
+.why-img-wrap img{width:100%;height:clamp(300px,45vw,520px);object-fit:cover;display:block;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%);}
+.why-img-wrap::before{content:'';position:absolute;bottom:-14px;left:-14px;width:60%;height:60%;background:var(--red);z-index:-1;}
+.why-text h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;line-height:1.05;color:var(--black);margin-bottom:20px;}
+.why-text p{font-size:clamp(0.78rem,1.3vw,0.93rem);line-height:1.75;color:#555;margin-bottom:32px;}
+.why-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-dark{font-family:'Oswald',sans-serif;font-size:clamp(0.62rem,1vw,0.76rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:11px 24px;background:var(--black);color:var(--white);border:2px solid var(--black);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-dark:hover{background:transparent;color:var(--black);}
+.btn-outline-dark{font-family:'Oswald',sans-serif;font-size:clamp(0.62rem,1vw,0.76rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:11px 24px;background:transparent;color:var(--black);border:2px solid var(--black);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-outline-dark:hover{background:var(--black);color:var(--white);}
+
+/* SERVICES */
+.services{background:var(--white);padding:clamp(60px,8vw,110px) 5%;}
+.services-header{display:flex;gap:60px;align-items:flex-start;}
+.services-title{flex:0 0 auto;max-width:280px;}
+.services-title h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;line-height:1.05;color:var(--black);}
+.services-title p{font-size:clamp(0.75rem,1.2vw,0.88rem);color:#555;margin-top:10px;line-height:1.6;}
+.services-title .btn-outline-dark{margin-top:20px;display:inline-block;}
+.services-list{flex:1;}
+.service-item{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:36px 0;border-top:1px solid #e0e0e0;}
+.service-item:last-child{border-bottom:1px solid #e0e0e0;}
+.service-img{width:100%;height:clamp(170px,25vw,280px);object-fit:cover;display:block;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%);}
+.service-info h3{font-family:'Oswald',sans-serif;font-size:clamp(0.95rem,1.8vw,1.4rem);font-weight:700;text-transform:uppercase;letter-spacing:0.03em;color:var(--black);margin-bottom:10px;}
+.service-info p{font-size:clamp(0.73rem,1.15vw,0.87rem);line-height:1.72;color:#555;margin-bottom:14px;}
+.link-underline{font-family:'Oswald',sans-serif;font-size:clamp(0.62rem,1vw,0.75rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--black);text-decoration:none;border-bottom:2px solid var(--black);padding-bottom:2px;transition:color 0.2s,border-color 0.2s;}
+.link-underline:hover{color:var(--red);border-color:var(--red);}
+
+/* GALLERY */
+.gallery{background:var(--gray);padding:clamp(60px,8vw,110px) 5%;}
+.gallery-head{margin-bottom:40px;}
+.gallery-head h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;color:var(--black);border-left:5px solid var(--red);padding-left:20px;}
+.gallery-head p{font-size:clamp(0.75rem,1.2vw,0.9rem);color:#666;margin-top:10px;padding-left:25px;}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;}
+.gal-item{overflow:hidden;position:relative;cursor:pointer;}
+.gal-item img{width:100%;height:clamp(160px,22vw,240px);object-fit:cover;display:block;transition:transform 0.4s ease;clip-path:polygon(0 0,95% 0,100% 5%,100% 100%,5% 100%,0 95%);}
+.gal-item:hover img{transform:scale(1.06);}
+.gal-item.tall img{height:clamp(300px,40vw,500px);}
+.gal-overlay{position:absolute;inset:0;background:rgba(224,32,32,0);display:flex;align-items:center;justify-content:center;transition:background 0.3s;clip-path:polygon(0 0,95% 0,100% 5%,100% 100%,5% 100%,0 95%);}
+.gal-item:hover .gal-overlay{background:rgba(224,32,32,0.55);}
+.gal-overlay span{font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);opacity:0;transition:opacity 0.3s;}
+.gal-item:hover .gal-overlay span{opacity:1;}
+.gal-col-left{display:flex;flex-direction:column;gap:14px;}
+.gal-col-right{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+/* ABOUT DARK */
+.about-dark{background:var(--black);padding:clamp(60px,8vw,110px) 5%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-dark-text .section-label{color:var(--red);}
+.about-dark-text .section-label::before{background:var(--red);}
+.about-dark-text h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;line-height:1.05;color:var(--white);margin-bottom:20px;}
+.about-dark-text p{font-size:clamp(0.78rem,1.3vw,0.93rem);line-height:1.75;color:rgba(255,255,255,0.6);margin-bottom:32px;}
+.dark-stats{display:flex;gap:40px;margin-bottom:36px;}
+.dark-stat-num{font-family:'Oswald',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--red);line-height:1;}
+.dark-stat-label{font-family:'Oswald',sans-serif;font-size:clamp(0.6rem,0.95vw,0.72rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-top:4px;}
+.pillars{display:flex;flex-direction:column;gap:24px;}
+.pillar-title{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.3vw,1rem);font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:5px;display:flex;align-items:center;gap:10px;}
+.pillar-title::before{content:'';width:4px;height:16px;background:var(--red);display:block;flex-shrink:0;}
+.pillar-text{font-size:clamp(0.7rem,1.1vw,0.83rem);color:rgba(255,255,255,0.52);line-height:1.65;}
+.about-dark-img{position:relative;}
+.about-dark-img img{width:100%;height:clamp(320px,50vw,560px);object-fit:cover;display:block;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%);}
+.about-dark-img::after{content:'';position:absolute;top:-14px;right:-14px;width:55%;height:55%;background:var(--red);z-index:-1;}
+
+/* PRICING */
+.pricing{background:var(--black);padding:clamp(60px,8vw,110px) 5%;}
+.pricing-header{margin-bottom:50px;}
+.pricing-header h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4.5vw,3.5rem);font-weight:700;text-transform:uppercase;color:var(--white);line-height:1.05;max-width:480px;}
+.pricing-header p{font-size:clamp(0.75rem,1.2vw,0.9rem);color:rgba(255,255,255,0.45);margin-top:10px;}
+.pricing-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start;}
+.price-card{padding:34px 26px;border:1px solid rgba(255,255,255,0.1);border-radius:4px;background:rgba(255,255,255,0.03);transition:border-color 0.2s;}
+.price-card:hover{border-color:rgba(255,255,255,0.22);}
+.price-card.featured{background:var(--red);border-color:var(--red);}
+.price-num{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;color:var(--white);line-height:1;margin-bottom:6px;}
+.price-card:not(.featured) .price-num{color:var(--red);}
+.price-name{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.4vw,1.05rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--white);margin-bottom:12px;}
+.price-desc{font-size:clamp(0.7rem,1.05vw,0.83rem);line-height:1.65;color:rgba(255,255,255,0.62);margin-bottom:26px;}
+.price-card.featured .price-desc{color:rgba(255,255,255,0.85);}
+.btn-price{font-family:'Oswald',sans-serif;font-size:clamp(0.62rem,1vw,0.76rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:11px 20px;border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;border:2px solid var(--white);color:var(--white);background:transparent;}
+.btn-price:hover{background:var(--white);color:var(--black);}
+.price-card.featured .btn-price{background:var(--white);color:var(--red);}
+.price-card.featured .btn-price:hover{background:transparent;color:var(--white);}
+
+/* CTA BANNER */
+.cta-banner{background:var(--red);padding:clamp(48px,7vw,90px) 5%;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+.cta-banner-text h2{font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,4vw,3rem);font-weight:700;text-transform:uppercase;color:var(--white);line-height:1.05;margin-bottom:10px;}
+.cta-banner-text p{font-size:clamp(0.78rem,1.3vw,0.95rem);color:rgba(255,255,255,0.85);line-height:1.65;max-width:540px;}
+.cta-banner-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;flex-shrink:0;}
+.btn-white{font-family:'Oswald',sans-serif;font-size:clamp(0.68rem,1.1vw,0.82rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 28px;background:var(--white);color:var(--red);border:2px solid var(--white);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-white:hover{background:transparent;color:var(--white);}
+.btn-white-outline{font-family:'Oswald',sans-serif;font-size:clamp(0.68rem,1.1vw,0.82rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 28px;background:transparent;color:var(--white);border:2px solid var(--white);border-radius:50px;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-white-outline:hover{background:var(--white);color:var(--red);}
+
+/* PROCESS */
+.process{position:relative;padding:clamp(60px,8vw,110px) 5%;background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1600&q=80');background-size:cover;background-position:center;overflow:hidden;}
+.process-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.84);}
+.process-inner{position:relative;z-index:2;}
+.process h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4.5vw,3.5rem);font-weight:700;text-transform:uppercase;color:var(--white);text-align:center;margin-bottom:12px;}
+.process-sub{font-size:clamp(0.76rem,1.2vw,0.92rem);color:rgba(255,255,255,0.55);text-align:center;max-width:540px;margin:0 auto 50px;line-height:1.72;}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.step{text-align:center;}
+.step-circle{width:clamp(52px,8vw,70px);height:clamp(52px,8vw,70px);border-radius:50%;background:rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Oswald',sans-serif;font-size:clamp(1rem,2vw,1.35rem);font-weight:700;color:var(--white);}
+.step-name{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.4vw,1rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--white);}
+
+/* FAQ */
+.faq{background:var(--white);padding:clamp(60px,8vw,110px) 5%;}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.faq-left h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.05;margin-bottom:16px;}
+.faq-left p{font-size:clamp(0.78rem,1.3vw,0.93rem);line-height:1.75;color:#555;margin-bottom:28px;}
+.faq-item{border-bottom:1px solid #e0e0e0;}
+.faq-question{display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;gap:16px;}
+.faq-q-text{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.3vw,0.98rem);font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--black);}
+.faq-icon{font-size:1.3rem;color:var(--red);flex-shrink:0;transition:transform 0.3s;font-weight:700;line-height:1;}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.faq-answer p{font-size:clamp(0.75rem,1.2vw,0.88rem);line-height:1.75;color:#555;padding-bottom:18px;}
+.faq-item.open .faq-answer{max-height:300px;}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--gray);padding:clamp(60px,8vw,110px) 5%;}
+.testimonials h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;color:var(--black);border-left:5px solid var(--red);padding-left:20px;margin-bottom:50px;}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.testi-img-wrap{position:relative;}
+.testi-img-wrap img{width:100%;height:clamp(300px,45vw,480px);object-fit:cover;display:block;clip-path:polygon(0 0,92% 0,100% 8%,100% 100%,8% 100%,0 92%);}
+.testi-img-wrap::before{content:'';position:absolute;bottom:-12px;left:-12px;width:50%;height:50%;background:var(--red);z-index:-1;}
+.testi-author{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.testi-avatar{width:50px;height:50px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;color:var(--white);flex-shrink:0;}
+.testi-name{font-family:'Oswald',sans-serif;font-size:clamp(0.88rem,1.4vw,1.05rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--black);}
+.testi-sep{width:40px;height:2px;background:var(--red);margin:10px 0 18px;}
+.testi-quote{font-size:clamp(0.78rem,1.3vw,0.93rem);line-height:1.8;color:#444;font-style:italic;margin-bottom:18px;}
+.testi-stars{color:var(--red);font-size:1rem;letter-spacing:2px;}
+.testi-vehicle{font-family:'Oswald',sans-serif;font-size:clamp(0.6rem,0.95vw,0.7rem);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#999;margin-top:5px;}
+
+/* NEWS */
+.news{background:var(--white);padding:clamp(60px,8vw,110px) 5%;}
+.news-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px;}
+.news-header h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;color:var(--black);border-left:5px solid var(--red);padding-left:20px;line-height:1.05;}
+.news-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.news-card{background:var(--white);border:1px solid #e8e8e8;overflow:hidden;transition:box-shadow 0.3s;}
+.news-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);}
+.news-card-img-wrap{overflow:hidden;}
+.news-card-img{width:100%;height:clamp(160px,20vw,220px);object-fit:cover;display:block;transition:transform 0.4s;}
+.news-card:hover .news-card-img{transform:scale(1.04);}
+.news-card-body{padding:22px 20px;}
+.news-card-tag{font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.news-card-title{font-family:'Oswald',sans-serif;font-size:clamp(0.92rem,1.5vw,1.1rem);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.2;margin-bottom:10px;}
+.news-card-excerpt{font-size:clamp(0.72rem,1.1vw,0.84rem);line-height:1.7;color:#666;margin-bottom:14px;}
+.news-card-date{font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;}
+
+/* MAP */
+.map-section{background:var(--gray);padding:clamp(60px,8vw,110px) 5%;}
+.map-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;align-items:start;}
+.map-info h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.05;margin-bottom:28px;}
+.map-info-block{margin-bottom:22px;}
+.map-info-label{font-family:'Oswald',sans-serif;font-size:clamp(0.78rem,1.2vw,0.9rem);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--red);margin-bottom:5px;}
+.map-info-val{font-size:clamp(0.78rem,1.2vw,0.9rem);color:#444;line-height:1.65;}
+.map-embed{width:100%;height:clamp(300px,45vw,480px);border:none;clip-path:polygon(0 0,96% 0,100% 4%,100% 100%,4% 100%,0 96%);display:block;}
+
+/* CONTACT */
+.contact{background:var(--white);padding:clamp(60px,8vw,110px) 5%;}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;}
+.contact h2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.05;margin-bottom:34px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
+.form-field{width:100%;padding:13px 18px;font-family:'Barlow',sans-serif;font-size:clamp(0.75rem,1.1vw,0.86rem);border:1px solid #ddd;border-radius:50px;background:var(--gray);outline:none;color:var(--black);transition:border-color 0.2s;}
+.form-field:focus{border-color:var(--red);background:var(--white);}
+textarea.form-field{border-radius:18px;min-height:130px;resize:vertical;}
+.btn-submit{font-family:'Oswald',sans-serif;font-size:clamp(0.68rem,1.1vw,0.82rem);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:13px 30px;background:var(--red);color:var(--white);border:2px solid var(--red);border-radius:50px;cursor:pointer;transition:all 0.2s;margin-top:6px;}
+.btn-submit:hover{background:transparent;color:var(--red);}
+.ci-block{margin-bottom:24px;}
+.ci-label{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.3vw,0.98rem);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--red);margin-bottom:5px;}
+.ci-value{font-size:clamp(0.78rem,1.2vw,0.9rem);color:#444;line-height:1.65;}
+
+/* FOOTER */
+footer{background:var(--black);padding:30px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid rgba(255,255,255,0.07);}
+.footer-logo{font-family:'Oswald',sans-serif;font-size:clamp(0.82rem,1.4vw,0.98rem);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--white);}
+.footer-logo span{color:var(--red);}
+.footer-copy{font-size:clamp(0.62rem,0.95vw,0.72rem);color:rgba(255,255,255,0.32);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links,.btn-nav{display:none;}
+  .hamburger{display:flex;}
+  .why,.about-dark,.contact-grid,.testi-grid,.faq-grid,.map-grid{grid-template-columns:1fr;}
+  .services-header{flex-direction:column;gap:20px;}
+  .services-title{max-width:100%;}
+  .pricing-cards{grid-template-columns:1fr;max-width:380px;}
+  .process-steps{grid-template-columns:repeat(2,1fr);gap:28px;}
+  .service-item{grid-template-columns:1fr;}
+  .about-dark-img{order:-1;}
+  .form-row{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .news-cards{grid-template-columns:1fr 1fr;}
+  .cta-banner{flex-direction:column;align-items:flex-start;}
+  .gal-col-right{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero h1{font-size:clamp(2rem,9vw,2.8rem);}
+  .hero-btns{gap:10px;}
+  .btn-primary,.btn-secondary{padding:10px 18px;font-size:0.68rem;}
+  .process-steps{grid-template-columns:repeat(2,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .news-cards{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  footer{flex-direction:column;align-items:flex-start;}
+  .cta-banner-actions{flex-direction:column;width:100%;}
+  .cta-banner-actions a{text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">BRODAZ <span>24HR</span></a>
+  <div class="nav-links">
+    <a href="#why">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#faq">FAQ</a>
+    <a href="#news">News</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:+263786766596" class="btn-nav">CALL NOW</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#why" onclick="toggleMenu()">About Us</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#news" onclick="toggleMenu()">News</a>
+  <a href="#location" onclick="toggleMenu()">Location</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="tel:+263786766596" style="color:var(--red);">📞 078 676 6596</a>
+  <a href="tel:+263717567245" style="color:var(--red);">📞 071 756 7245</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚨 Available 24 Hours · 7 Days a Week</div>
+    <h1>BREAKDOWN?<br/>DON'T <em>PANIC.</em><br/>WE'VE GOT YOU.</h1>
+    <p>Stranded on the road? Whether it's day or night, rain or shine — Brodaz 24HR Recovery responds FAST and gets you back on track. Your safety is our priority. Your vehicle is our responsibility.</p>
+    <div class="hero-btns">
+      <a href="tel:+263786766596" class="btn-primary">🚨 CALL FOR RESCUE</a>
+      <a href="#services" class="btn-secondary">OUR SERVICES</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-box-num">500+</div>
+      <div class="stat-box-label">Vehicles Rescued</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-box-num">24/7</div>
+      <div class="stat-box-label">Always Available</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-box-num">&lt;30min</div>
+      <div class="stat-box-label">Average Response Time</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-box-num">100%</div>
+      <div class="stat-box-label">Client Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-img-wrap">
+    <img src="towing.jpg" alt="Tow truck recovery"/>
+  </div>
+  <div class="why-text">
+    <div class="section-label">Why Choose Us</div>
+    <h2>WHY BRODAZ<br/>RECOVERY?</h2>
+    <p>Brodaz 24HR Recovery is the ultimate solution for all your roadside emergency needs. With our fast response times, professional team, and reliable equipment, we provide a seamless and stress-free recovery experience you can count on — no matter the time, no matter the place.</p>
+    <div class="why-btns">
+      <a href="#about" class="btn-dark">ABOUT US</a>
+      <a href="#services" class="btn-outline-dark">SERVICES</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div class="services-title">
+      <div class="section-label">What We Do</div>
+      <h2>EMERGENCY<br/>SERVICES</h2>
+      <p>Brodaz offers fast, professional roadside solutions for every situation, every hour of the day.</p>
+      <a href="#contact" class="btn-outline-dark">GET HELP NOW</a>
+    </div>
+    <div class="services-list">
+      <div class="service-item">
+        <img class="service-img" src="ACCIDENT RECOVERY.webp" alt="Accident Recovery"/>
+        <div class="service-info">
+          <h3>ACCIDENT RECOVERY</h3>
+          <p>When accidents happen, every second counts. Our trained team responds immediately to recover your vehicle safely and efficiently from any accident scene, day or night.</p>
+          <a href="#contact" class="link-underline">GET HELP NOW</a>
+        </div>
+      </div>
+      <div class="service-item">
+        <img class="service-img" src="VEHICLE BREAKDOWN ASSISTANCE.avif" alt="Breakdown Assistance"/>
+        <div class="service-info">
+          <h3>VEHICLE BREAKDOWN ASSISTANCE</h3>
+          <p>Broken down on the road? We come to you no matter where you are in Zimbabwe. Our mobile units are always ready to diagnose and assist with any breakdown situation.</p>
+          <a href="#contact" class="link-underline">GET HELP NOW</a>
+        </div>
+      </div>
+      <div class="service-item">
+        <img class="service-img" src="EMERGENCY ROADSIDE RESCUE.webp" alt="Emergency Rescue"/>
+        <div class="service-info">
+          <h3>EMERGENCY ROADSIDE RESCUE</h3>
+          <p>Flat tyre, dead battery, or out of fuel — our roadside rescue team is on standby 24/7 to get you moving again without delay. We arrive fast, every time.</p>
+          <a href="#contact" class="link-underline">GET HELP NOW</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head">
+    <div class="section-label">In Action</div>
+    <h2>OUR WORK IN<br/>THE FIELD</h2>
+    <p>Real recoveries. Real results. Operating across Zimbabwe — always ready, always moving.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:14px;">
+    <div class="gal-item tall">
+      <div class="gal-overlay"><span>Recovery</span></div>
+      <img src="ACCIDENT RECOVERY.webp" alt="Tow truck" style="height:100%;min-height:300px;"/>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;">
+      <div class="gal-item">
+        <div class="gal-overlay"><span>Night Rescue</span></div>
+        <img src="night.webp" alt="Night recovery"/>
+      </div>
+      <div class="gal-item">
+        <div class="gal-overlay"><span>Roadside Help</span></div>
+        <img src="EMERGENCY ROADSIDE RESCUE.webp" alt="Breakdown"/>
+      </div>
+      <div class="gal-item">
+        <div class="gal-overlay"><span>Accident Scene</span></div>
+        <img src="accidentscene.webp" alt="Accident recovery"/>
+      </div>
+      <div class="gal-item">
+        <div class="gal-overlay"><span>Safe Handling</span></div>
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=80" alt="Vehicle handling"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT DARK -->
+<section class="about-dark" id="about">
+  <div class="about-dark-text">
+    <div class="section-label">Mastered The Road</div>
+    <h2>ALWAYS READY.<br/>ALWAYS MOVING.<br/>ALWAYS THERE.</h2>
+    <p>At Brodaz 24HR Recovery, your safety is our top priority. We go the extra mile to ensure that you are helped when it matters most. Our friendly, professional team is always ready — no matter the hour, no matter the conditions.</p>
+    <div class="dark-stats">
+      <div>
+        <div class="dark-stat-num">24/7</div>
+        <div class="dark-stat-label">Always On</div>
+      </div>
+      <div>
+        <div class="dark-stat-num">500+</div>
+        <div class="dark-stat-label">Rescues Done</div>
+      </div>
+    </div>
+    <div class="pillars">
+      <div>
+        <div class="pillar-title">RELIABLE &amp; TRUSTED</div>
+        <div class="pillar-text">Hundreds of Zimbabweans have counted on us in their most vulnerable moments — and we have never let them down.</div>
+      </div>
+      <div>
+        <div class="pillar-title">QUICK RESPONSE TIME</div>
+        <div class="pillar-text">We know time is critical during emergencies. Our dispatch system ensures the nearest unit reaches you as fast as possible.</div>
+      </div>
+      <div>
+        <div class="pillar-title">SAFE VEHICLE HANDLING</div>
+        <div class="pillar-text">We treat every vehicle with the utmost care. Your car arrives at its destination in exactly the same condition we found it.</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-dark-img">
+    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Recovery truck at night"/>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div class="section-label" style="color:var(--red);">Choose A Service</div>
+    <h2>CHOOSE ONE OF<br/>OUR SERVICES</h2>
+    <p>Our skilled professionals are always on standby. One call is all it takes.</p>
+  </div>
+  <div class="pricing-cards">
+    <div class="price-card featured">
+      <div class="price-num">CALL</div>
+      <div class="price-name">ACCIDENT RECOVERY</div>
+      <p class="price-desc">Full vehicle recovery from accident scenes — safe loading, transport, and on-site assistance. We handle everything so you don't have to.</p>
+      <a href="tel:+263786766596" class="btn-price">CALL NOW</a>
+    </div>
+    <div class="price-card">
+      <div class="price-num">24/7</div>
+      <div class="price-name">BREAKDOWN ASSISTANCE</div>
+      <p class="price-desc">Roadside breakdown help whenever and wherever you need it. We come to you and get you moving again fast — any time, any place.</p>
+      <a href="tel:+263786766596" class="btn-price">CALL NOW</a>
+    </div>
+    <div class="price-card">
+      <div class="price-num">FAST</div>
+      <div class="price-name">EMERGENCY RESCUE</div>
+      <p class="price-desc">Flat tyre, battery issues, out of fuel — our emergency rescue team handles it all, day or night, rain or shine, anywhere in Zimbabwe.</p>
+      <a href="tel:+263786766596" class="btn-price">CALL NOW</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="cta">
+  <div class="cta-banner-text">
+    <h2>STRANDED RIGHT NOW?<br/>DON'T WAIT — CALL US!</h2>
+    <p>Our dispatch team is available around the clock. One call is all it takes. We'll send the nearest unit to your location immediately. Your safety cannot wait.</p>
+  </div>
+  <div class="cta-banner-actions">
+    <a href="tel:+263786766596" class="btn-white">📞 078 676 6596</a>
+    <a href="tel:+263717567245" class="btn-white-outline">📞 071 756 7245</a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-overlay"></div>
+  <div class="process-inner">
+    <div class="section-label" style="color:var(--red);justify-content:center;">How It Works</div>
+    <h2>OUR PROCESS</h2>
+    <p class="process-sub">Call us or WhatsApp us and we'll take care of everything. Fast, professional, completely stress-free — every single time.</p>
+    <div class="process-steps">
+      <div class="step"><div class="step-circle">1</div><div class="step-name">CALL US</div></div>
+      <div class="step"><div class="step-circle">2</div><div class="step-name">DISPATCH</div></div>
+      <div class="step"><div class="step-circle">3</div><div class="step-name">ASSESSMENT</div></div>
+      <div class="step"><div class="step-circle">4</div><div class="step-name">RESCUE</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-grid">
+    <div class="faq-left">
+      <div class="section-label">Got Questions?</div>
+      <h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2>
+      <p>Everything you need to know about Brodaz 24HR Recovery. Can't find an answer? Call us directly — we are always available and happy to help.</p>
+      <a href="tel:+263786766596" class="btn-dark">CALL US NOW</a>
+    </div>
+    <div class="faq-right">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">Are you really available 24 hours a day?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>Yes, absolutely. Brodaz 24HR Recovery operates 24 hours a day, 7 days a week, 365 days a year — including all public holidays. Emergencies don't keep office hours, and neither do we.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">How fast will you arrive at my location?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>Our average response time is under 30 minutes in the Harare area. For locations further out, we dispatch the nearest available unit immediately and keep you updated throughout the process.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">What areas do you cover in Zimbabwe?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>We cover Harare and surrounding areas as our primary zone. We also assist with long-distance recoveries across Zimbabwe — just call us with your location and we'll sort it out immediately.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">What types of vehicles do you recover?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>We recover all types of vehicles including sedans, SUVs, light trucks, bakkies, and vans. Contact us directly for special or heavy vehicle recovery and we'll advise you on the best approach.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">Is my vehicle safe during transport?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>Absolutely. Safe vehicle handling is one of our core principles. We use proper equipment and professionally trained techniques to ensure your vehicle is transported without any additional damage whatsoever.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <span class="faq-q-text">How do I request help as quickly as possible?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer"><p>Simply call us on 078 676 6596 or 071 756 7245. You can also send us a WhatsApp message with your location. The fastest way is always a direct call — our dispatch team answers immediately.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <h2>CLIENT'S REVIEWS</h2>
+  <div class="testi-grid">
+    <div class="testi-img-wrap">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80" alt="Car on road"/>
+    </div>
+    <div>
+      <div class="testi-author">
+        <div class="testi-avatar">T</div>
+        <div class="testi-name">TAPIWA M.</div>
+      </div>
+      <div class="testi-sep"></div>
+      <p class="testi-quote">"I had an accident on the Harare–Mutare road at 2am. Brodaz arrived within 30 minutes. Incredible service. They were professional, calm and got my car sorted perfectly. I couldn't have asked for more. Highly recommended to every driver in Zimbabwe!"</p>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-vehicle">Toyota Hilux / Accident Recovery</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="news" id="news">
+  <div class="news-header">
+    <div>
+      <div class="section-label">Stay Informed</div>
+      <h2>LATEST NEWS<br/>&amp; TIPS</h2>
+    </div>
+    <a href="#news" class="btn-outline-dark">VIEW ALL</a>
+  </div>
+  <div class="news-cards">
+    <div class="news-card">
+      <div class="news-card-img-wrap">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Road safety"/>
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-tag">Road Safety</div>
+        <div class="news-card-title">WHAT TO DO WHEN YOUR CAR BREAKS DOWN ON A HIGHWAY</div>
+        <p class="news-card-excerpt">Being stranded on a busy highway is terrifying. Here's exactly what you should do to stay safe while waiting for recovery assistance to arrive.</p>
+        <div class="news-card-date">May 2026</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-card-img-wrap">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1601752943749-7dd8d89f407a?w=700&q=80" alt="Vehicle maintenance"/>
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-tag">Vehicle Tips</div>
+        <div class="news-card-title">5 SIGNS YOUR VEHICLE NEEDS URGENT ATTENTION</div>
+        <p class="news-card-excerpt">Ignoring these warning signs could leave you stranded on the road. Learn what to watch for and when to act before it becomes a full emergency.</p>
+        <div class="news-card-date">April 2026</div>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-card-img-wrap">
+        <img class="news-card-img" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=700&q=80" alt="Night driving"/>
+      </div>
+      <div class="news-card-body">
+        <div class="news-card-tag">Night Driving</div>
+        <div class="news-card-title">STAYING SAFE ON ZIMBABWE ROADS AT NIGHT</div>
+        <p class="news-card-excerpt">Night driving in Zimbabwe presents unique challenges. Our experienced team shares essential tips to keep you safe on the road after dark.</p>
+        <div class="news-card-date">March 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP / LOCATION -->
+<section class="map-section" id="location">
+  <div class="map-grid">
+    <div class="map-info">
+      <div class="section-label">Find Us</div>
+      <h2>OUR LOCATION<br/>&amp; COVERAGE</h2>
+      <div class="map-info-block">
+        <div class="map-info-label">📍 Base Location</div>
+        <div class="map-info-val">Harare, Zimbabwe<br/>Nationwide Recovery Coverage</div>
+      </div>
+      <div class="map-info-block">
+        <div class="map-info-label">📞 Phone</div>
+        <div class="map-info-val">078 676 6596<br/>071 756 7245</div>
+      </div>
+      <div class="map-info-block">
+        <div class="map-info-label">🕐 Operating Hours</div>
+        <div class="map-info-val">24 Hours a Day<br/>7 Days a Week — All Public Holidays Included</div>
+      </div>
+      <div class="map-info-block">
+        <div class="map-info-label">💬 WhatsApp</div>
+        <div class="map-info-val">+263 78 676 6596<br/>Message us your location for fast dispatch</div>
+      </div>
+      <a href="tel:+263786766596" class="btn-dark" style="margin-top:10px;">CALL FOR RESCUE</a>
+    </div>
+    <iframe
+      class="map-embed"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d121058.64453244283!2d31.023455299999998!3d-17.8251657!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4e706f17ba5%3A0xfc54713c40003f86!2sHarare%2C%20Zimbabwe!5e0!3m2!1sen!2s!4v1716000000000!5m2!1sen!2s"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Brodaz Location — Harare Zimbabwe">
+    </iframe>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-label">Get In Touch</div>
+      <h2>REQUEST<br/>EMERGENCY<br/>HELP</h2>
+      <div class="form-row">
+        <input class="form-field" type="text" placeholder="Your Full Name"/>
+        <input class="form-field" type="text" placeholder="Vehicle Type &amp; Model"/>
+      </div>
+      <div class="form-row">
+        <input class="form-field" type="tel" placeholder="Phone Number *"/>
+        <input class="form-field" type="text" placeholder="Your Current Location"/>
+      </div>
+      <div class="form-row">
+        <input class="form-field" type="email" placeholder="Email (Optional)"/>
+        <input class="form-field" type="text" placeholder="Type of Emergency"/>
+      </div>
+      <textarea class="form-field" placeholder="Additional details — the more info you give, the faster we can help you."></textarea>
+      <button class="btn-submit" onclick="handleSubmit()">SEND RESCUE REQUEST</button>
+    </div>
+    <div>
+      <div class="section-label">Direct Lines</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.05;margin-bottom:28px;">CONTACT<br/>US</h2>
+      <div class="ci-block">
+        <div class="ci-label">PHONE</div>
+        <div class="ci-value">078 676 6596<br/>071 756 7245</div>
+      </div>
+      <div class="ci-block">
+        <div class="ci-label">COVERAGE AREA</div>
+        <div class="ci-value">Harare, Zimbabwe<br/>Nationwide Recovery Available</div>
+      </div>
+      <div class="ci-block">
+        <div class="ci-label">OPERATING HOURS</div>
+        <div class="ci-value">24 Hours · 7 Days a Week<br/>Including All Public Holidays</div>
+      </div>
+      <div class="ci-block">
+        <div class="ci-label">WHATSAPP</div>
+        <div class="ci-value">+263 78 676 6596<br/>Send your location directly for fastest response</div>
+      </div>
+      <div class="ci-block">
+        <div class="ci-label">INSTAGRAM</div>
+        <div class="ci-value">@brodazrecovery<br/>Follow us for updates and road safety tips</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">BRODAZ <span>24HR</span> RECOVERY</div>
+  <div class="footer-copy">© 2026 Brodaz 24HR Recovery — Zimbabwe. All Rights Reserved.</div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  const menu=document.getElementById('mobileMenu');
+  const ham=document.getElementById('hamburger');
+  if(!menu.contains(e.target)&&!ham.contains(e.target)) menu.classList.remove('open');
+});
+function toggleFAQ(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+function handleSubmit(){
+  alert('Thank you! Your rescue request has been received.\n\nFor the fastest response, please also call us directly:\n📞 078 676 6596\n📞 071 756 7245\n\nWe are on our way!');
+}
+window.addEventListener('scroll',()=>{
+  const sections=document.querySelectorAll('section[id]');
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-100) current=s.id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.style.color=a.getAttribute('href')==='#'+current?'var(--red)':'rgba(255,255,255,0.8)';
+  });
+});
+</script>
+</body>
+</html>
